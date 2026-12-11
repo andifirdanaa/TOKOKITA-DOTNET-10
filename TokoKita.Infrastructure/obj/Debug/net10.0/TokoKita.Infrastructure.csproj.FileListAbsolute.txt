@@ -1,0 +1,16 @@
+C:\workshop-dotnet\TokoKita\TokoKita.Infrastructure\bin\Debug\net10.0\TokoKita.Infrastructure.deps.json
+C:\workshop-dotnet\TokoKita\TokoKita.Infrastructure\bin\Debug\net10.0\TokoKita.Infrastructure.dll
+C:\workshop-dotnet\TokoKita\TokoKita.Infrastructure\bin\Debug\net10.0\TokoKita.Infrastructure.pdb
+C:\workshop-dotnet\TokoKita\TokoKita.Infrastructure\bin\Debug\net10.0\TokoKita.Core.dll
+C:\workshop-dotnet\TokoKita\TokoKita.Infrastructure\bin\Debug\net10.0\TokoKita.Core.pdb
+C:\workshop-dotnet\TokoKita\TokoKita.Infrastructure\obj\Debug\net10.0\TokoKita.Infrastructure.csproj.AssemblyReference.cache
+C:\workshop-dotnet\TokoKita\TokoKita.Infrastructure\obj\Debug\net10.0\TokoKita.Infrastructure.GeneratedMSBuildEditorConfig.editorconfig
+C:\workshop-dotnet\TokoKita\TokoKita.Infrastructure\obj\Debug\net10.0\TokoKita.Infrastructure.AssemblyInfoInputs.cache
+C:\workshop-dotnet\TokoKita\TokoKita.Infrastructure\obj\Debug\net10.0\TokoKita.Infrastructure.AssemblyInfo.cs
+C:\workshop-dotnet\TokoKita\TokoKita.Infrastructure\obj\Debug\net10.0\TokoKita.Infrastructure.csproj.CoreCompileInputs.cache
+C:\workshop-dotnet\TokoKita\TokoKita.Infrastructure\obj\Debug\net10.0\TokoKita.Infrastructure.sourcelink.json
+C:\workshop-dotnet\TokoKita\TokoKita.Infrastructure\obj\Debug\net10.0\TokoKita.E92C9454.Up2Date
+C:\workshop-dotnet\TokoKita\TokoKita.Infrastructure\obj\Debug\net10.0\TokoKita.Infrastructure.dll
+C:\workshop-dotnet\TokoKita\TokoKita.Infrastructure\obj\Debug\net10.0\refint\TokoKita.Infrastructure.dll
+C:\workshop-dotnet\TokoKita\TokoKita.Infrastructure\obj\Debug\net10.0\TokoKita.Infrastructure.pdb
+C:\workshop-dotnet\TokoKita\TokoKita.Infrastructure\obj\Debug\net10.0\ref\TokoKita.Infrastructure.dll

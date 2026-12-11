@@ -12,3 +12,4 @@ C:\workshop-dotnet\TokoKita\TokoKita.Playground\obj\Debug\net10.0\refint\TokoKit
 C:\workshop-dotnet\TokoKita\TokoKita.Playground\obj\Debug\net10.0\TokoKita.Playground.pdb
 C:\workshop-dotnet\TokoKita\TokoKita.Playground\obj\Debug\net10.0\TokoKita.Playground.genruntimeconfig.cache
 C:\workshop-dotnet\TokoKita\TokoKita.Playground\obj\Debug\net10.0\ref\TokoKita.Playground.dll
+C:\workshop-dotnet\TokoKita\TokoKita.Playground\obj\Debug\net10.0\TokoKita.Playground.sourcelink.json

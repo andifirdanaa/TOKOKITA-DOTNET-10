@@ -1,7 +1,14 @@
 
+using Microsoft.EntityFrameworkCore;
+using Microsoft.Data.Sqlite;
 using Scalar.AspNetCore;
+
 using TokoKita.Core.Repositories;
 using TokoKita.Core.Services;
+
+using TokoKita.Infrastructure.Data;
+using TokoKita.Infrastructure.Repositories;
+
 using TokoKita.Web.Endpoints;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -13,12 +20,44 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddControllersWithViews();
 
 // =====================================
+// DATABASE CONNECTION
+// =====================================
+
+var connectionString = builder.Configuration
+    .GetConnectionString("TokoDb")
+    ?? throw new InvalidOperationException(
+        "Connection string TokoDb tidak ditemukan."
+    );
+
+var sqliteConnection = new SqliteConnectionStringBuilder(
+    connectionString
+);
+
+// Gunakan lokasi file database yang konsisten
+if (!Path.IsPathRooted(sqliteConnection.DataSource))
+{
+    sqliteConnection.DataSource = Path.Combine(
+        builder.Environment.ContentRootPath,
+        sqliteConnection.DataSource
+    );
+}
+
+// =====================================
+// ENTITY FRAMEWORK CORE
+// =====================================
+
+builder.Services.AddDbContext<TokoDb>(options =>
+{
+    options.UseSqlite(sqliteConnection.ToString());
+});
+
+// =====================================
 // DEPENDENCY INJECTION
 // =====================================
 
-builder.Services.AddSingleton<
+builder.Services.AddScoped<
     IProductRepo,
-    InMemoryProductRepo
+    EfProductRepo
 >();
 
 builder.Services.AddScoped<
@@ -41,6 +80,7 @@ var app = builder.Build();
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
+
     app.MapScalarApiReference();
 }
 else
@@ -62,7 +102,7 @@ app.UseAuthorization();
 app.MapStaticAssets();
 
 // =====================================
-// MINIMAL API ENDPOINTS
+// MINIMAL API
 // =====================================
 
 app.MapProductEndpoints();
