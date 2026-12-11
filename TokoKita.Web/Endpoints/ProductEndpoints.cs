@@ -3,6 +3,11 @@ using System.ComponentModel.DataAnnotations;
 using TokoKita.Core.DTOs;
 using TokoKita.Core.Services;
 
+using Microsoft.EntityFrameworkCore;
+using Microsoft.Data.Sqlite;
+
+using Microsoft.Extensions.Caching.Hybrid;
+
 namespace TokoKita.Web.Endpoints;
 
 public static class ProductEndpoints
@@ -11,28 +16,56 @@ public static class ProductEndpoints
         this IEndpointRouteBuilder app)
     {
         var group = app.MapGroup("/api/products")
-            .WithTags("Products");
+        .WithTags("Products")
+        .RequireAuthorization("ApiUser");
 
         // =====================================
         // GET ALL PRODUCTS
         // =====================================
 
-        group.MapGet("/", (IProductService service) =>
+        group.MapGet("/", async (
+            IProductService service,
+            HybridCache cache,
+            CancellationToken cancellationToken) =>
         {
-            return Results.Ok(service.GetAll());
+            var products = await cache.GetOrCreateAsync(
+                "products:all",
+                async cancel =>
+                {
+                    var data = service.GetAll();
+                    return await Task.FromResult(data);
+                },
+                tags: new[] { "products" },
+                cancellationToken: cancellationToken
+            );
+
+            return Results.Ok(products);
         })
         .WithName("GetProducts")
-        .Produces<List<ProductResponse>>(200);
+        .Produces<List<ProductResponse>>(200)
+        .Produces(401)
+        .Produces(403);
 
         // =====================================
         // GET PRODUCT BY ID
         // =====================================
 
-        group.MapGet("/{id:int}", (
+        group.MapGet("/{id:int}", async (
             int id,
-            IProductService service) =>
+            IProductService service,
+            HybridCache cache,
+            CancellationToken cancellationToken) =>
         {
-            var product = service.GetById(id);
+            var product = await cache.GetOrCreateAsync(
+                $"products:{id}",
+                async cancel =>
+                {
+                    var data = service.GetById(id);
+                    return await Task.FromResult(data);
+                },
+                tags: new[] { "products" },
+                cancellationToken: cancellationToken
+            );
 
             return product is null
                 ? Results.NotFound()
@@ -40,15 +73,18 @@ public static class ProductEndpoints
         })
         .WithName("GetProductById")
         .Produces<ProductResponse>(200)
+        .Produces(401)
+        .Produces(403)
         .Produces(404);
-
         // =====================================
         // CREATE PRODUCT
         // =====================================
 
-        group.MapPost("/", (
+        group.MapPost("/", async (
             ProductRequest request,
-            IProductService service) =>
+            IProductService service,
+            HybridCache cache,
+            CancellationToken cancellationToken) =>
         {
             var errors = ValidateRequest(request);
 
@@ -59,12 +95,15 @@ public static class ProductEndpoints
 
             var product = service.Create(request);
 
+            await cache.RemoveByTagAsync("products", cancellationToken);
+
             return Results.Created(
                 $"/api/products/{product.Id}",
                 product
             );
         })
         .WithName("CreateProduct")
+        .RequireAuthorization("AdminOnly")
         .Produces<ProductResponse>(201)
         .ProducesValidationProblem(400);
 
@@ -72,10 +111,12 @@ public static class ProductEndpoints
         // UPDATE PRODUCT
         // =====================================
 
-        group.MapPut("/{id:int}", (
+        group.MapPut("/{id:int}", async (
             int id,
             ProductRequest request,
-            IProductService service) =>
+            IProductService service,
+            HybridCache cache,
+            CancellationToken cancellationToken) =>
         {
             var errors = ValidateRequest(request);
 
@@ -89,9 +130,12 @@ public static class ProductEndpoints
                 return Results.NotFound();
             }
 
+            await cache.RemoveByTagAsync("products", cancellationToken);
+
             return Results.NoContent();
         })
         .WithName("UpdateProduct")
+        .RequireAuthorization("AdminOnly")
         .Produces(204)
         .ProducesValidationProblem(400)
         .Produces(404);
@@ -100,20 +144,50 @@ public static class ProductEndpoints
         // DELETE PRODUCT
         // =====================================
 
-        group.MapDelete("/{id:int}", (
+        group.MapDelete("/{id:int}", async (
             int id,
-            IProductService service) =>
+            IProductService service,
+            HybridCache cache,
+            CancellationToken cancellationToken) =>
         {
-            if (!service.Delete(id))
+            try
             {
-                return Results.NotFound();
-            }
+                if (!service.Delete(id))
+                {
+                    return Results.NotFound();
+                }
 
-            return Results.NoContent();
+                await cache.RemoveByTagAsync("products", cancellationToken);
+
+                return Results.NoContent();
+            }
+            catch (InvalidOperationException ex)
+                when (ex.Message ==
+                    "Produk sudah digunakan dalam transaksi.")
+            {
+                return Results.Conflict(new
+                {
+                    detail = ex.Message
+                });
+            }
+            catch (DbUpdateException ex)
+                when (ex.InnerException is SqliteException
+                {
+                    SqliteExtendedErrorCode: 787
+                })
+            {
+                return Results.Conflict(new
+                {
+                    detail =
+                        "Produk masih digunakan dalam transaksi."
+                });
+            }
         })
         .WithName("DeleteProduct")
+        .RequireAuthorization("AdminOnly")
         .Produces(204)
-        .Produces(404);
+        .Produces(404)
+        .Produces(409);
 
         return app;
     }

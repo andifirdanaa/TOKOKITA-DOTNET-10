@@ -8,11 +8,43 @@
     ".NETCoreApp,Version=v10.0": {
       "TokoKita.Infrastructure/1.0.0": {
         "dependencies": {
+          "Microsoft.AspNetCore.Identity.EntityFrameworkCore": "10.0.16",
           "Microsoft.EntityFrameworkCore.Sqlite": "10.0.16",
           "TokoKita.Core": "1.0.0"
         },
         "runtime": {
           "TokoKita.Infrastructure.dll": {}
+        }
+      },
+      "Microsoft.AspNetCore.Cryptography.Internal/10.0.16": {
+        "runtime": {
+          "lib/net10.0/Microsoft.AspNetCore.Cryptography.Internal.dll": {
+            "assemblyVersion": "10.0.0.0",
+            "fileVersion": "10.0.1626.57010"
+          }
+        }
+      },
+      "Microsoft.AspNetCore.Cryptography.KeyDerivation/10.0.16": {
+        "dependencies": {
+          "Microsoft.AspNetCore.Cryptography.Internal": "10.0.16"
+        },
+        "runtime": {
+          "lib/net10.0/Microsoft.AspNetCore.Cryptography.KeyDerivation.dll": {
+            "assemblyVersion": "10.0.0.0",
+            "fileVersion": "10.0.1626.57010"
+          }
+        }
+      },
+      "Microsoft.AspNetCore.Identity.EntityFrameworkCore/10.0.16": {
+        "dependencies": {
+          "Microsoft.EntityFrameworkCore.Relational": "10.0.16",
+          "Microsoft.Extensions.Identity.Stores": "10.0.16"
+        },
+        "runtime": {
+          "lib/net10.0/Microsoft.AspNetCore.Identity.EntityFrameworkCore.dll": {
+            "assemblyVersion": "10.0.16.0",
+            "fileVersion": "10.0.1626.57010"
+          }
         }
       },
       "Microsoft.Data.Sqlite.Core/10.0.16": {
@@ -115,12 +147,36 @@
           }
         }
       },
+      "Microsoft.Extensions.Configuration/10.0.16": {
+        "dependencies": {
+          "Microsoft.Extensions.Configuration.Abstractions": "10.0.16",
+          "Microsoft.Extensions.Primitives": "10.0.16"
+        },
+        "runtime": {
+          "lib/net10.0/Microsoft.Extensions.Configuration.dll": {
+            "assemblyVersion": "10.0.0.0",
+            "fileVersion": "10.0.1626.57010"
+          }
+        }
+      },
       "Microsoft.Extensions.Configuration.Abstractions/10.0.16": {
         "dependencies": {
           "Microsoft.Extensions.Primitives": "10.0.16"
         },
         "runtime": {
           "lib/net10.0/Microsoft.Extensions.Configuration.Abstractions.dll": {
+            "assemblyVersion": "10.0.0.0",
+            "fileVersion": "10.0.1626.57010"
+          }
+        }
+      },
+      "Microsoft.Extensions.Configuration.Binder/10.0.16": {
+        "dependencies": {
+          "Microsoft.Extensions.Configuration": "10.0.16",
+          "Microsoft.Extensions.Configuration.Abstractions": "10.0.16"
+        },
+        "runtime": {
+          "lib/net10.0/Microsoft.Extensions.Configuration.Binder.dll": {
             "assemblyVersion": "10.0.0.0",
             "fileVersion": "10.0.1626.57010"
           }
@@ -149,6 +205,58 @@
         "runtime": {
           "lib/net10.0/Microsoft.Extensions.DependencyModel.dll": {
             "assemblyVersion": "10.0.0.16",
+            "fileVersion": "10.0.1626.57010"
+          }
+        }
+      },
+      "Microsoft.Extensions.Diagnostics/10.0.16": {
+        "dependencies": {
+          "Microsoft.Extensions.Configuration": "10.0.16",
+          "Microsoft.Extensions.Diagnostics.Abstractions": "10.0.16",
+          "Microsoft.Extensions.Options.ConfigurationExtensions": "10.0.16"
+        },
+        "runtime": {
+          "lib/net10.0/Microsoft.Extensions.Diagnostics.dll": {
+            "assemblyVersion": "10.0.0.0",
+            "fileVersion": "10.0.1626.57010"
+          }
+        }
+      },
+      "Microsoft.Extensions.Diagnostics.Abstractions/10.0.16": {
+        "dependencies": {
+          "Microsoft.Extensions.DependencyInjection.Abstractions": "10.0.16",
+          "Microsoft.Extensions.Options": "10.0.16"
+        },
+        "runtime": {
+          "lib/net10.0/Microsoft.Extensions.Diagnostics.Abstractions.dll": {
+            "assemblyVersion": "10.0.0.0",
+            "fileVersion": "10.0.1626.57010"
+          }
+        }
+      },
+      "Microsoft.Extensions.Identity.Core/10.0.16": {
+        "dependencies": {
+          "Microsoft.AspNetCore.Cryptography.KeyDerivation": "10.0.16",
+          "Microsoft.Extensions.Diagnostics": "10.0.16",
+          "Microsoft.Extensions.Logging": "10.0.16",
+          "Microsoft.Extensions.Options": "10.0.16"
+        },
+        "runtime": {
+          "lib/net10.0/Microsoft.Extensions.Identity.Core.dll": {
+            "assemblyVersion": "10.0.0.0",
+            "fileVersion": "10.0.1626.57010"
+          }
+        }
+      },
+      "Microsoft.Extensions.Identity.Stores/10.0.16": {
+        "dependencies": {
+          "Microsoft.Extensions.Caching.Abstractions": "10.0.16",
+          "Microsoft.Extensions.Identity.Core": "10.0.16",
+          "Microsoft.Extensions.Logging": "10.0.16"
+        },
+        "runtime": {
+          "lib/net10.0/Microsoft.Extensions.Identity.Stores.dll": {
+            "assemblyVersion": "10.0.0.0",
             "fileVersion": "10.0.1626.57010"
           }
         }
@@ -184,6 +292,21 @@
         },
         "runtime": {
           "lib/net10.0/Microsoft.Extensions.Options.dll": {
+            "assemblyVersion": "10.0.0.0",
+            "fileVersion": "10.0.1626.57010"
+          }
+        }
+      },
+      "Microsoft.Extensions.Options.ConfigurationExtensions/10.0.16": {
+        "dependencies": {
+          "Microsoft.Extensions.Configuration.Abstractions": "10.0.16",
+          "Microsoft.Extensions.Configuration.Binder": "10.0.16",
+          "Microsoft.Extensions.DependencyInjection.Abstractions": "10.0.16",
+          "Microsoft.Extensions.Options": "10.0.16",
+          "Microsoft.Extensions.Primitives": "10.0.16"
+        },
+        "runtime": {
+          "lib/net10.0/Microsoft.Extensions.Options.ConfigurationExtensions.dll": {
             "assemblyVersion": "10.0.0.0",
             "fileVersion": "10.0.1626.57010"
           }
@@ -358,6 +481,27 @@
       "serviceable": false,
       "sha512": ""
     },
+    "Microsoft.AspNetCore.Cryptography.Internal/10.0.16": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-Q8BOnctMilFiSe0cEXqxfGzG1JWW5/gt9msgMHS+UnB4KoCBafNKJXW+HXfDlwsUq4pmL+scJUhOAIm8ppqHzQ==",
+      "path": "microsoft.aspnetcore.cryptography.internal/10.0.16",
+      "hashPath": "microsoft.aspnetcore.cryptography.internal.10.0.16.nupkg.sha512"
+    },
+    "Microsoft.AspNetCore.Cryptography.KeyDerivation/10.0.16": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-sBoRUsvKgyhUGC3SMZQ2Tit6qrv2JkNWwu1TwAGX1HNc/708t2d6tJmTj81S1ZdALnl8gBUUoO6mh+MzCbGIxA==",
+      "path": "microsoft.aspnetcore.cryptography.keyderivation/10.0.16",
+      "hashPath": "microsoft.aspnetcore.cryptography.keyderivation.10.0.16.nupkg.sha512"
+    },
+    "Microsoft.AspNetCore.Identity.EntityFrameworkCore/10.0.16": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-859VhjdIrQRdvf/cLsPyCdGDKj9M4HjqgjXuHgXPAkmjOLqCldM6ChyOIz+HATU/+Cr1KKS66iLaY4l5tFe4NQ==",
+      "path": "microsoft.aspnetcore.identity.entityframeworkcore/10.0.16",
+      "hashPath": "microsoft.aspnetcore.identity.entityframeworkcore.10.0.16.nupkg.sha512"
+    },
     "Microsoft.Data.Sqlite.Core/10.0.16": {
       "type": "package",
       "serviceable": true,
@@ -414,12 +558,26 @@
       "path": "microsoft.extensions.caching.memory/10.0.16",
       "hashPath": "microsoft.extensions.caching.memory.10.0.16.nupkg.sha512"
     },
+    "Microsoft.Extensions.Configuration/10.0.16": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-JzWFv0nL69Mh1qlW5CxUjxpRvCmLzAorXPfcbcBvtx5QThicCZFWjNAqrGYad5h6C906lfL/7zc/WWtT7Na3LQ==",
+      "path": "microsoft.extensions.configuration/10.0.16",
+      "hashPath": "microsoft.extensions.configuration.10.0.16.nupkg.sha512"
+    },
     "Microsoft.Extensions.Configuration.Abstractions/10.0.16": {
       "type": "package",
       "serviceable": true,
       "sha512": "sha512-v/yNkEOxCtEZZ4BwirjeqhdAW5pM9XuwApYMtrxkfe02ebgAdA6puBA2LBPik9iWC8fE5HPfmnlBgmgJZSMO0A==",
       "path": "microsoft.extensions.configuration.abstractions/10.0.16",
       "hashPath": "microsoft.extensions.configuration.abstractions.10.0.16.nupkg.sha512"
+    },
+    "Microsoft.Extensions.Configuration.Binder/10.0.16": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-SjduvMkbc8tOVOLxsHwpouUhz4DFQQwyEgdW3u0oVz5bL2vBocUxY4flOzemFV/KTx+Hk+daPjmlbwa5OnQHjg==",
+      "path": "microsoft.extensions.configuration.binder/10.0.16",
+      "hashPath": "microsoft.extensions.configuration.binder.10.0.16.nupkg.sha512"
     },
     "Microsoft.Extensions.DependencyInjection/10.0.16": {
       "type": "package",
@@ -442,6 +600,34 @@
       "path": "microsoft.extensions.dependencymodel/10.0.16",
       "hashPath": "microsoft.extensions.dependencymodel.10.0.16.nupkg.sha512"
     },
+    "Microsoft.Extensions.Diagnostics/10.0.16": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-UQ/Okk8xCWC2vYfS5ODcY60A0RVgK79SoJuU58XCcqU77BrjfZdLOr6nwvs3VoSfaFG+TU6sWwfFNlv2TrS9pg==",
+      "path": "microsoft.extensions.diagnostics/10.0.16",
+      "hashPath": "microsoft.extensions.diagnostics.10.0.16.nupkg.sha512"
+    },
+    "Microsoft.Extensions.Diagnostics.Abstractions/10.0.16": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-z2Xs4vOvYF2ptS0joJFza6VyOZDe8AuN+9q+e45UBvseXQmtOfr4Zjjofde2EkhqRpI2nRIGqDkr1F6cm+IEhQ==",
+      "path": "microsoft.extensions.diagnostics.abstractions/10.0.16",
+      "hashPath": "microsoft.extensions.diagnostics.abstractions.10.0.16.nupkg.sha512"
+    },
+    "Microsoft.Extensions.Identity.Core/10.0.16": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-xHqw8h6+J1+OryCrVcK1RU3RX3NkZZmFZZjfgB7rziQ0DFfTPmRYuSzXMkz+0XcbOQ9YxAQAFI93bBAXSXzaqQ==",
+      "path": "microsoft.extensions.identity.core/10.0.16",
+      "hashPath": "microsoft.extensions.identity.core.10.0.16.nupkg.sha512"
+    },
+    "Microsoft.Extensions.Identity.Stores/10.0.16": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-MJzi7TUyqV0subrB6CkK/sO8ISruV7ctY0wg3dYFktvJabiZGHvEhlxFwDZao0eeeAR8FXB6rFLKnVx5xtSh/g==",
+      "path": "microsoft.extensions.identity.stores/10.0.16",
+      "hashPath": "microsoft.extensions.identity.stores.10.0.16.nupkg.sha512"
+    },
     "Microsoft.Extensions.Logging/10.0.16": {
       "type": "package",
       "serviceable": true,
@@ -462,6 +648,13 @@
       "sha512": "sha512-PIYQLRwj8UAXFl+Lzzt5XxqEsUvVoNcreVg4n42k9bcSdsxISgg/9uER+2d0vRvDc/fHVes4BOjP3NUT4KDWdg==",
       "path": "microsoft.extensions.options/10.0.16",
       "hashPath": "microsoft.extensions.options.10.0.16.nupkg.sha512"
+    },
+    "Microsoft.Extensions.Options.ConfigurationExtensions/10.0.16": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-tbR8JWNJqonbjlyiFoUTbB49B8x+yBZ35kSiQuCrBw0yKbNP5MMSvPR+3lN370itNGJloIpNAEczjzFn7KoNUA==",
+      "path": "microsoft.extensions.options.configurationextensions/10.0.16",
+      "hashPath": "microsoft.extensions.options.configurationextensions.10.0.16.nupkg.sha512"
     },
     "Microsoft.Extensions.Primitives/10.0.16": {
       "type": "package",

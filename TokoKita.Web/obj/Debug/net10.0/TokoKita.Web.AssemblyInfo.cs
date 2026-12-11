@@ -10,10 +10,11 @@
 using System;
 using System.Reflection;
 
+[assembly: Microsoft.Extensions.Configuration.UserSecrets.UserSecretsIdAttribute("4563d4ba-1e8f-4f70-b2d7-fe1cfa62aef4")]
 [assembly: System.Reflection.AssemblyCompanyAttribute("TokoKita.Web")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+869539ab4ed2ae0f2beef31df786dacaa3bf36fc")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+68cdb730d7f1111b0e5f98da44dca221e1a7d386")]
 [assembly: System.Reflection.AssemblyProductAttribute("TokoKita.Web")]
 [assembly: System.Reflection.AssemblyTitleAttribute("TokoKita.Web")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

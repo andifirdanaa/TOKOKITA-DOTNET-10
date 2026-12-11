@@ -1,0 +1,181 @@
+
+@{
+    ViewData["Title"] = "Riwayat Transaksi";
+}
+
+@section Styles {
+
+    <link rel="stylesheet"
+          href="https://cdn.datatables.net/2.3.5/css/dataTables.bootstrap5.min.css" />
+
+    <link rel="stylesheet"
+          href="~/css/orders.css"
+          asp-append-version="true" />
+}
+
+<div id="historyPage"
+     data-orders-url="@Url.Content("~/api/orders")"
+     data-sales-url="@Url.Content("~/api/dashboard/sales")"
+     data-best-url="@Url.Content("~/api/products/best-sellers")">
+
+    <div class="d-flex justify-content-between
+                flex-wrap gap-3 mb-4">
+
+        <div>
+            <h2 class="fw-bold">Riwayat Transaksi</h2>
+            <p class="text-muted">
+                Ringkasan penjualan TokoKita.
+            </p>
+        </div>
+
+        <div>
+            @if (User.IsInRole("Admin"))
+            {
+                <a asp-action="Create"
+                class="btn btn-primary">
+
+                    + Transaksi Baru
+
+                </a>
+            }
+        </div>
+
+    </div>
+
+    <div class="row g-3 mb-4">
+
+        <div class="col-md-3">
+            <div class="pos-panel">
+                <small>Total Transaksi</small>
+                <h3 id="totalOrders" class="fw-bold">0</h3>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="pos-panel">
+                <small>Total Penjualan</small>
+                <h4 id="totalRevenue" class="fw-bold">Rp 0</h4>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="pos-panel">
+                <small>Produk Terjual</small>
+                <h3 id="totalSold" class="fw-bold">0</h3>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="pos-panel">
+                <small>Total Diskon</small>
+                <h4 id="totalDiscount" class="fw-bold">Rp 0</h4>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="pos-panel mb-4">
+
+        <h5 class="fw-bold mb-3">Daftar Transaksi</h5>
+
+        <div class="table-responsive">
+
+            <table id="orderTable"
+                   class="table table-hover w-100">
+
+                <thead>
+                    <tr>
+                        <th>Order ID</th>
+                        <th>Tanggal</th>
+                        <th>Quantity</th>
+                        <th>Diskon</th>
+                        <th>Total</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+
+                <tbody></tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+    <div class="pos-panel">
+
+        <h5 class="fw-bold mb-3">5 Produk Terlaris</h5>
+
+        <div id="bestSellers"></div>
+
+    </div>
+
+</div>
+
+<div class="modal fade"
+     id="invoiceModal"
+     tabindex="-1"
+     aria-hidden="true">
+
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+
+                <h5 class="modal-title">
+                    Detail Invoice
+                </h5>
+
+                <button type="button"
+                        class="btn-close"
+                        data-bs-dismiss="modal">
+                </button>
+
+            </div>
+
+            <div class="modal-body"
+                 id="invoiceContent">
+            </div>
+
+            <div class="modal-footer">
+
+                <button type="button"
+                        class="btn btn-light"
+                        data-bs-dismiss="modal">
+
+                    Tutup
+
+                </button>
+
+                <button type="button"
+                        id="btnPrintInvoice"
+                        class="btn btn-primary">
+
+                    Cetak Invoice
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+@section Scripts {
+
+    <script src="https://cdn.datatables.net/2.3.5/js/dataTables.min.js">
+    </script>
+
+    <script src="https://cdn.datatables.net/2.3.5/js/dataTables.bootstrap5.min.js">
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11">
+    </script>
+
+    <script src="~/js/order-history.js"
+            asp-append-version="true">
+    </script>
+}

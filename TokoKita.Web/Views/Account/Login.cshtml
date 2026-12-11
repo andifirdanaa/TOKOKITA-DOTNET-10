@@ -1,0 +1,165 @@
+
+@model TokoKita.Web.Models.LoginRequest
+
+@{
+    Layout = null;
+    ViewData["Title"] = "Login TokoKita";
+}
+
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+
+    <meta charset="utf-8" />
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0" />
+
+    <title>Login - TokoKita</title>
+
+    <link rel="stylesheet"
+          href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+
+    <link rel="stylesheet"
+          href="~/css/login.css"
+          asp-append-version="true" />
+
+</head>
+
+<body>
+
+    <div class="login-wrapper">
+
+        <div class="login-brand">
+
+            <div class="brand-logo">
+                TOKOKITA.
+            </div>
+
+            <div class="brand-content">
+
+                <h1>
+                    Kelola bisnis<br />
+                    dalam satu aplikasi.
+                </h1>
+
+                <p>
+                    Inventory, transaksi penjualan,
+                    dan laporan dalam satu sistem.
+                </p>
+
+            </div>
+
+            <small>
+                TokoKita Management System
+            </small>
+
+        </div>
+
+        <div class="login-panel">
+
+            <div class="login-form-container">
+
+                <div class="mb-4">
+
+                    <h2 class="fw-bold">
+                        Selamat Datang
+                    </h2>
+
+                    <p class="text-muted">
+                        Masuk untuk mengakses TokoKita.
+                    </p>
+
+                </div>
+
+                <form asp-controller="Account"
+                      asp-action="Login"
+                      method="post">
+
+                    <input type="hidden"
+                           name="returnUrl"
+                           value="@ViewData["ReturnUrl"]" />
+
+                    <div asp-validation-summary="ModelOnly"
+                         class="text-danger mb-3">
+                    </div>
+
+                    <div class="mb-3">
+
+                        <label asp-for="Email"
+                               class="form-label">
+                            Email
+                        </label>
+
+                        <input asp-for="Email"
+                               type="email"
+                               autocomplete="username"
+                               class="form-control"
+                               placeholder="nama@email.com" />
+
+                        <span asp-validation-for="Email"
+                              class="text-danger small">
+                        </span>
+
+                    </div>
+
+                    <div class="mb-3">
+
+                        <label asp-for="Password"
+                               class="form-label">
+                            Password
+                        </label>
+
+                        <input asp-for="Password"
+                               type="password"
+                               autocomplete="current-password"
+                               class="form-control"
+                               placeholder="Masukkan password" />
+
+                        <span asp-validation-for="Password"
+                              class="text-danger small">
+                        </span>
+
+                    </div>
+
+                    <div class="form-check mb-4">
+
+                        <input asp-for="RememberMe"
+                               class="form-check-input" />
+
+                        <label asp-for="RememberMe"
+                               class="form-check-label">
+                            Ingat saya
+                        </label>
+
+                    </div>
+
+                    <button type="submit"
+                            class="btn btn-primary w-100 py-3">
+
+                        Masuk
+
+                    </button>
+
+                </form>
+
+                <div class="text-center mt-4 text-muted small">
+
+                    &copy; 2026 TokoKita
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+
+    <partial name="_ValidationScriptsPartial" />
+
+</body>
+
+</html>

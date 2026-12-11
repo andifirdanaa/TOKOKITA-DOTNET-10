@@ -13,6 +13,8 @@ document.addEventListener("DOMContentLoaded", function () {
 
     const API_URL = page.dataset.apiUrl;
 
+    const isAdmin = page.dataset.isAdmin === "true";
+
     const productForm =
         document.getElementById("productForm");
 
@@ -79,7 +81,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
         }
 
-        const response = await fetch(
+        const response = await TokoAuth.apiFetch(
             `${API_URL}${endpoint}`,
             options
         );
@@ -132,6 +134,8 @@ document.addEventListener("DOMContentLoaded", function () {
 
         processing: true,
 
+        serverSide: false,
+
         pageLength: 10,
 
         lengthMenu: [5, 10, 25, 50],
@@ -142,44 +146,59 @@ document.addEventListener("DOMContentLoaded", function () {
 
         columns: [
 
+            // ID
             {
-                data: "id"
+                data: "id",
+                defaultContent: "-"
             },
 
+            // NAMA PRODUK
             {
                 data: "name",
+                defaultContent: "-",
                 render: DataTable.render.text()
             },
 
+            // KATEGORI
             {
                 data: "category",
+                defaultContent: "-",
                 render: DataTable.render.text()
             },
 
+            // HARGA
             {
                 data: "price",
+                defaultContent: "-",
                 className: "text-end",
+
                 render: function (data, type) {
 
                     if (type === "display") {
-                        return formatRupiah(data);
+
+                        return formatRupiah(
+                            Number(data ?? 0)
+                        );
+
                     }
 
-                    return data;
-
+                    return Number(data ?? 0);
                 }
             },
 
+            // STOK
             {
                 data: "stock",
+                defaultContent: "0",
                 className: "text-center",
+
                 render: function (data, type) {
 
-                    if (type !== "display") {
-                        return data;
-                    }
+                    const stock = Number(data ?? 0);
 
-                    const stock = Number(data);
+                    if (type !== "display") {
+                        return stock;
+                    }
 
                     let color = "success";
 
@@ -194,25 +213,32 @@ document.addEventListener("DOMContentLoaded", function () {
                             ${stock} unit
                         </span>
                     `;
-
                 }
             },
 
+            // AKSI
             {
                 data: null,
+
+                defaultContent: "",
+
+                visible: isAdmin,
+
                 orderable: false,
+
                 searchable: false,
+
                 className: "text-center",
 
                 render: function (data, type, row) {
 
-                    if (type !== "display") {
+                    if (!isAdmin || type !== "display") {
                         return "";
                     }
 
                     const id = Number(row.id);
 
-                    if (!Number.isSafeInteger(id)) {
+                    if (!Number.isSafeInteger(id) || id <= 0) {
                         return "";
                     }
 
@@ -222,39 +248,43 @@ document.addEventListener("DOMContentLoaded", function () {
 
                             <button type="button"
                                     class="btn btn-outline-primary
-                                           btn-sm btn-edit"
+                                        btn-sm btn-edit"
                                     data-id="${id}">
-
                                 Edit
-
                             </button>
 
                             <button type="button"
                                     class="btn btn-outline-danger
-                                           btn-sm btn-delete"
+                                        btn-sm btn-delete"
                                     data-id="${id}">
-
                                 Hapus
-
                             </button>
 
                         </div>
                     `;
-
                 }
             }
 
         ],
 
         language: {
+
             search: "Cari produk:",
+
             lengthMenu: "Tampilkan _MENU_ data",
+
             info: "Menampilkan _START_–_END_ dari _TOTAL_ produk",
+
             infoEmpty: "Tidak ada produk",
+
             infoFiltered: "(difilter dari _MAX_ produk)",
+
             zeroRecords: "Produk tidak ditemukan",
+
             emptyTable: "Belum ada produk",
+
             processing: "Memproses data...",
+
             paginate: {
                 first: "Awal",
                 last: "Akhir",
@@ -264,6 +294,7 @@ document.addEventListener("DOMContentLoaded", function () {
         }
 
     });
+
 
     // =========================================
     // LOADING STATE
@@ -388,8 +419,32 @@ document.addEventListener("DOMContentLoaded", function () {
 
             const products = await requestApi();
 
+            console.log("Product API Response:", products);
+
             if (!Array.isArray(products)) {
-                throw new Error("Format response API tidak valid.");
+
+                throw new Error(
+                    "Response API bukan array produk."
+                );
+
+            }
+
+            const validProducts = products.every(product =>
+                product !== null &&
+                typeof product === "object" &&
+                Number.isSafeInteger(product.id) &&
+                typeof product.name === "string" &&
+                typeof product.category === "string" &&
+                typeof product.price === "number" &&
+                Number.isInteger(product.stock)
+            );
+
+            if (!validProducts) {
+
+                throw new Error(
+                    "Struktur data produk tidak sesuai."
+                );
+
             }
 
             table.clear();
@@ -403,6 +458,8 @@ document.addEventListener("DOMContentLoaded", function () {
             return true;
 
         } catch (error) {
+
+            console.error("Load Products Error:", error);
 
             tableError.textContent =
                 "Gagal mengambil daftar produk. " +
@@ -419,7 +476,6 @@ document.addEventListener("DOMContentLoaded", function () {
             setTableLoading(false);
 
         }
-
     }
 
     // =========================================
@@ -598,6 +654,7 @@ document.addEventListener("DOMContentLoaded", function () {
     // =========================================
 
     function openCreateModal() {
+         if (!isAdmin) return;
 
         if (isOpeningForm || isSaving || isDeleting) return;
 
@@ -615,6 +672,7 @@ document.addEventListener("DOMContentLoaded", function () {
     // =========================================
 
     async function openEditModal(id) {
+         if (!isAdmin) return;
 
         if (isOpeningForm || isSaving || isDeleting) return;
 
@@ -674,6 +732,7 @@ document.addEventListener("DOMContentLoaded", function () {
     async function saveProduct(event) {
 
         event.preventDefault();
+        if (!isAdmin) return;
 
         if (isSaving || isOpeningForm) return;
 
@@ -803,6 +862,7 @@ document.addEventListener("DOMContentLoaded", function () {
     // =========================================
 
     async function deleteProduct(id) {
+        if (!isAdmin) return;
 
         if (isDeleting || isSaving || isOpeningForm) return;
 
@@ -889,11 +949,10 @@ document.addEventListener("DOMContentLoaded", function () {
     // EVENT LISTENERS
     // =========================================
 
-    btnCreate.addEventListener(
+    btnCreate?.addEventListener(
         "click",
         openCreateModal
     );
-
     btnRefresh.addEventListener(
         "click",
         loadProducts

@@ -5,8 +5,8 @@ C:\workshop-dotnet\TokoKita\TokoKita.Core\obj\Debug\net10.0\TokoKita.Core.Genera
 C:\workshop-dotnet\TokoKita\TokoKita.Core\obj\Debug\net10.0\TokoKita.Core.AssemblyInfoInputs.cache
 C:\workshop-dotnet\TokoKita\TokoKita.Core\obj\Debug\net10.0\TokoKita.Core.AssemblyInfo.cs
 C:\workshop-dotnet\TokoKita\TokoKita.Core\obj\Debug\net10.0\TokoKita.Core.csproj.CoreCompileInputs.cache
+C:\workshop-dotnet\TokoKita\TokoKita.Core\obj\Debug\net10.0\TokoKita.Core.sourcelink.json
 C:\workshop-dotnet\TokoKita\TokoKita.Core\obj\Debug\net10.0\TokoKita.Core.dll
 C:\workshop-dotnet\TokoKita\TokoKita.Core\obj\Debug\net10.0\refint\TokoKita.Core.dll
 C:\workshop-dotnet\TokoKita\TokoKita.Core\obj\Debug\net10.0\TokoKita.Core.pdb
 C:\workshop-dotnet\TokoKita\TokoKita.Core\obj\Debug\net10.0\ref\TokoKita.Core.dll
-C:\workshop-dotnet\TokoKita\TokoKita.Core\obj\Debug\net10.0\TokoKita.Core.sourcelink.json

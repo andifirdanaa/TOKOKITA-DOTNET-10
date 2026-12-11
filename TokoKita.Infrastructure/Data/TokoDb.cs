@@ -2,11 +2,14 @@
 using Microsoft.EntityFrameworkCore;
 using TokoKita.Core.Models;
 
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
+using TokoKita.Infrastructure.Identity;
+
 namespace TokoKita.Infrastructure.Data;
 
-public class TokoDb : DbContext
+public class TokoDb : IdentityDbContext<ApplicationUser>
 {
-    public TokoDb(DbContextOptions<TokoDb> options)
+     public TokoDb(DbContextOptions<TokoDb> options)
         : base(options)
     {
     }

@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("TokoKita.Infrastructure")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+869539ab4ed2ae0f2beef31df786dacaa3bf36fc")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+68cdb730d7f1111b0e5f98da44dca221e1a7d386")]
 [assembly: System.Reflection.AssemblyProductAttribute("TokoKita.Infrastructure")]
 [assembly: System.Reflection.AssemblyTitleAttribute("TokoKita.Infrastructure")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

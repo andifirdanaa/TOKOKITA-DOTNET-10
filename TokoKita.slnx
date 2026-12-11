@@ -1,7 +1,9 @@
 <Solution>
+  <Project Path="TokoKita.Core.Tests/TokoKita.Core.Tests.csproj" />
   <Project Path="TokoKita.Core/TokoKita.Core.csproj" />
   <Project Path="TokoKita.Infrastructure/TokoKita.Infrastructure.csproj" />
   <Project Path="TokoKita.Playground/TokoKita.Playground.csproj" />
   <Project Path="TokoKita.Tests/TokoKita.Tests.csproj" />
+  <Project Path="TokoKita.Web.Tests/TokoKita.Web.Tests.csproj" />
   <Project Path="TokoKita.Web/TokoKita.Web.csproj" />
 </Solution>

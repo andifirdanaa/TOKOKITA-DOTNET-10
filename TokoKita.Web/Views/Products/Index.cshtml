@@ -13,7 +13,8 @@
 }
 
 <div class="container-fluid py-4" id="productPage"
-     data-api-url="@Url.Content("~/api/products")">
+     data-api-url="@Url.Content("~/api/products")"
+      data-is-admin="@User.IsInRole("Admin").ToString().ToLowerInvariant()">
 
     <!-- PAGE HEADER -->
     <div class="page-header mb-4">
@@ -32,13 +33,16 @@
             </p>
         </div>
 
-        <button type="button"
-                id="btnCreate"
-                class="btn btn-primary px-4">
+        @if (User.IsInRole("Admin"))
+        {
+            <button type="button"
+                    id="btnCreate"
+                    class="btn btn-primary px-4">
 
-            + Tambah Produk
+                + Tambah Produk
 
-        </button>
+            </button>
+        }
 
     </div>
 
@@ -145,27 +149,27 @@
                  role="alert">
             </div>
 
-            <div class="table-responsive">
+           <div class="table-responsive">
 
-                <table id="productTable"
-                       class="table table-hover align-middle w-100">
+            <table id="productTable"
+                class="table table-hover align-middle w-100">
 
-                    <thead>
-                        <tr>
-                            <th>ID</th>
-                            <th>Nama Produk</th>
-                            <th>Kategori</th>
-                            <th>Harga</th>
-                            <th>Stok</th>
-                            <th>Aksi</th>
-                        </tr>
-                    </thead>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nama Produk</th>
+                        <th>Kategori</th>
+                        <th>Harga</th>
+                        <th>Stok</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
 
-                    <tbody></tbody>
+                <tbody></tbody>
 
-                </table>
+            </table>
 
-            </div>
+        </div>
 
         </div>
 

@@ -7,9 +7,9 @@ C:\workshop-dotnet\TokoKita\TokoKita.Playground\obj\Debug\net10.0\TokoKita.Playg
 C:\workshop-dotnet\TokoKita\TokoKita.Playground\obj\Debug\net10.0\TokoKita.Playground.AssemblyInfoInputs.cache
 C:\workshop-dotnet\TokoKita\TokoKita.Playground\obj\Debug\net10.0\TokoKita.Playground.AssemblyInfo.cs
 C:\workshop-dotnet\TokoKita\TokoKita.Playground\obj\Debug\net10.0\TokoKita.Playground.csproj.CoreCompileInputs.cache
+C:\workshop-dotnet\TokoKita\TokoKita.Playground\obj\Debug\net10.0\TokoKita.Playground.sourcelink.json
 C:\workshop-dotnet\TokoKita\TokoKita.Playground\obj\Debug\net10.0\TokoKita.Playground.dll
 C:\workshop-dotnet\TokoKita\TokoKita.Playground\obj\Debug\net10.0\refint\TokoKita.Playground.dll
 C:\workshop-dotnet\TokoKita\TokoKita.Playground\obj\Debug\net10.0\TokoKita.Playground.pdb
 C:\workshop-dotnet\TokoKita\TokoKita.Playground\obj\Debug\net10.0\TokoKita.Playground.genruntimeconfig.cache
 C:\workshop-dotnet\TokoKita\TokoKita.Playground\obj\Debug\net10.0\ref\TokoKita.Playground.dll
-C:\workshop-dotnet\TokoKita\TokoKita.Playground\obj\Debug\net10.0\TokoKita.Playground.sourcelink.json

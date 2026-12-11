@@ -110,3 +110,99 @@ Accept: application/json
 
 GET {{baseUrl}}/openapi/v1.json
 Accept: application/json
+
+### GET CATEGORIES
+
+GET {{baseUrl}}/api/categories
+
+
+### GET ORDER HISTORY
+
+GET {{baseUrl}}/api/orders
+
+
+### CHECKOUT PRODUCT
+
+# @name checkoutOrder
+POST {{baseUrl}}/api/orders
+Content-Type: application/json
+
+{
+    "items": [
+        {
+            "productId": 2,
+            "quantity": 2
+        },
+        {
+            "productId": 4,
+            "quantity": 1
+        }
+    ]
+}
+
+
+### GET ORDER DETAIL
+
+@orderId = {{checkoutOrder.response.body.$.id}}
+
+GET {{baseUrl}}/api/orders/{{orderId}}
+
+
+### GET INVOICE
+
+GET {{baseUrl}}/api/orders/{{orderId}}/invoice
+
+
+### CHECK PRODUCT STOCK
+
+GET {{baseUrl}}/api/products/2
+
+
+### INVALID ORDER
+
+POST {{baseUrl}}/api/orders
+Content-Type: application/json
+
+{
+    "items": []
+}
+
+
+### INSUFFICIENT STOCK
+
+POST {{baseUrl}}/api/orders
+Content-Type: application/json
+
+{
+    "items": [
+        {
+            "productId": 2,
+            "quantity": 999999
+        }
+    ]
+}
+
+
+### PRODUCT NOT FOUND
+
+POST {{baseUrl}}/api/orders
+Content-Type: application/json
+
+{
+    "items": [
+        {
+            "productId": 999999,
+            "quantity": 1
+        }
+    ]
+}
+
+
+### SALES DASHBOARD
+
+GET {{baseUrl}}/api/dashboard/sales
+
+
+### BEST SELLING PRODUCTS
+
+GET {{baseUrl}}/api/products/best-sellers

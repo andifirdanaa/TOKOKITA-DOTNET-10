@@ -24,23 +24,88 @@
                         <li class="nav-item">
                             <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
                         </li>
-                        <li class="nav-item">
+                        
+                        @if (User.Identity?.IsAuthenticated == true)
+                        {
+                            <li class="nav-item">
 
-                            <a class="nav-link text-dark"
-                            asp-area=""
-                            asp-controller="Products"
-                            asp-action="Index">
+                                <a class="nav-link"
+                                asp-controller="Products"
+                                asp-action="Index">
 
-                                Produk
+                                    Produk
 
-                            </a>
+                                </a>
 
-                        </li>
+                            </li>
+
+                            @if (User.IsInRole("Admin"))
+                            {
+                                <li class="nav-item">
+
+                                    <a class="nav-link"
+                                    asp-controller="Orders"
+                                    asp-action="Create">
+
+                                        Transaksi
+
+                                    </a>
+
+                                </li>
+                            }
+
+                            <li class="nav-item">
+
+                                <a class="nav-link"
+                                asp-controller="Orders"
+                                asp-action="Index">
+
+                                    Riwayat Penjualan
+
+                                </a>
+
+                            </li>
+                        }
                         <li class="nav-item">
                             <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
                         </li>
                     </ul>
                 </div>
+                @if (User.Identity?.IsAuthenticated == true)
+                {
+                    <div class="d-flex align-items-center gap-3">
+
+                        <div class="text-end">
+
+                            <div class="fw-semibold">
+                                @User.Identity.Name
+                            </div>
+
+                            <small class="text-muted">
+
+                                @(User.IsInRole("Admin")
+                                    ? "Administrator"
+                                    : "Staff")
+
+                            </small>
+
+                        </div>
+
+                        <form asp-controller="Account"
+                            asp-action="Logout"
+                            method="post">
+
+                            <button type="submit"
+                                    class="btn btn-outline-danger btn-sm">
+
+                                Logout
+
+                            </button>
+
+                        </form>
+
+                    </div>
+                }
             </div>
         </nav>
     </header>
@@ -58,6 +123,22 @@
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>
+    @if (User.Identity?.IsAuthenticated == true)
+    {
+        <div id="authConfig"
+            data-token-url="@Url.Action("Token", "Account")"
+            data-login-url="@Url.Action("Login", "Account")">
+        </div>
+
+        <div id="authCsrf" hidden>
+            @Html.AntiForgeryToken()
+        </div>
+
+        <script src="~/js/auth.js"
+                asp-append-version="true">
+        </script>
+    }
+
     @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>

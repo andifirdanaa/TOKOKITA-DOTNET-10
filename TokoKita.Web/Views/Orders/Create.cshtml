@@ -1,0 +1,170 @@
+
+@{
+    ViewData["Title"] = "Transaksi Penjualan";
+}
+
+@section Styles {
+    <link rel="stylesheet"
+          href="~/css/orders.css"
+          asp-append-version="true" />
+}
+
+<div id="orderPage"
+     data-products-url="@Url.Content("~/api/products")"
+     data-orders-url="@Url.Content("~/api/orders")"
+     data-categories-url="@Url.Content("~/api/categories")">
+
+    <div class="d-flex justify-content-between
+                align-items-center flex-wrap gap-3 mb-4">
+
+        <div>
+            <small class="text-primary fw-bold">
+                POINT OF SALE
+            </small>
+
+            <h2 class="fw-bold mb-1">
+                Transaksi Penjualan
+            </h2>
+
+            <p class="text-muted">
+                Pilih produk dan lakukan checkout.
+            </p>
+        </div>
+
+        <a asp-action="Index"
+           class="btn btn-outline-secondary">
+            Riwayat Transaksi
+        </a>
+
+    </div>
+
+    <div class="row g-4">
+
+        <!-- KATALOG PRODUK -->
+
+        <div class="col-lg-8">
+
+            <div class="pos-panel">
+
+                <div class="row g-2 mb-4">
+
+                    <div class="col-md-8">
+                        <input type="search"
+                               id="searchProduct"
+                               class="form-control"
+                               placeholder="Cari produk..." />
+                    </div>
+
+                    <div class="col-md-4">
+                        <select id="categoryFilter"
+                                class="form-select">
+
+                            <option value="">
+                                Semua Kategori
+                            </option>
+
+                        </select>
+                    </div>
+
+                </div>
+
+                <div id="productLoading"
+                     class="text-center py-5 d-none">
+
+                    <div class="spinner-border text-primary"></div>
+
+                    <p class="text-muted mt-2">
+                        Memuat produk...
+                    </p>
+
+                </div>
+
+                <div id="productGrid"
+                     class="row g-3">
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- SHOPPING CART -->
+
+        <div class="col-lg-4">
+
+            <div class="pos-panel cart-panel">
+
+                <div class="d-flex justify-content-between mb-3">
+
+                    <h5 class="fw-bold">
+                        Keranjang Belanja
+                    </h5>
+
+                    <span class="badge bg-primary"
+                          id="cartCount">
+                        0
+                    </span>
+
+                </div>
+
+                <div id="cartItems"></div>
+
+                <hr />
+
+                <div class="d-flex justify-content-between mb-2">
+                    <span>Subtotal</span>
+                    <strong id="cartSubtotal">Rp 0</strong>
+                </div>
+
+                <div class="d-flex justify-content-between mb-3">
+                    <span>Diskon Promo</span>
+                    <strong class="text-success"
+                            id="cartDiscount">
+                        Rp 0
+                    </strong>
+                </div>
+
+                <hr />
+
+                <small class="text-muted">
+                    Total Pembayaran
+                </small>
+
+                <h3 class="fw-bold text-primary mb-4"
+                    id="cartTotal">
+                    Rp 0
+                </h3>
+
+                <button type="button"
+                        id="btnCheckout"
+                        class="btn btn-primary w-100 py-3"
+                        disabled>
+
+                    Checkout
+
+                </button>
+
+                <button type="button"
+                        id="btnClearCart"
+                        class="btn btn-light w-100 mt-2">
+
+                    Kosongkan Keranjang
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+@section Scripts {
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11">
+    </script>
+
+    <script src="~/js/orders.js"
+            asp-append-version="true">
+    </script>
+}
