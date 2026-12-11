@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="TokoKita.Core/TokoKita.Core.csproj" />
+  <Project Path="TokoKita.Playground/TokoKita.Playground.csproj" />
+  <Project Path="TokoKita.Tests/TokoKita.Tests.csproj" />
+  <Project Path="TokoKita.Web/TokoKita.Web.csproj" />
+</Solution>

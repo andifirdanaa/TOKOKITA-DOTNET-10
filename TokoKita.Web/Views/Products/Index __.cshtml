@@ -1,0 +1,130 @@
+@model List<TokoKita.Core.Models.Product>
+
+@{
+    ViewData["Title"] = "Katalog Produk";
+}
+
+<div class="container py-4">
+
+    <div class="d-flex justify-content-between
+                align-items-center mb-4">
+
+        <div>
+            <h2 class="fw-bold">Katalog Produk</h2>
+            <p class="text-muted mb-0">
+                Kelola seluruh produk TokoKita
+            </p>
+        </div>
+
+        <a asp-action="Create"
+           class="btn btn-primary">
+            + Tambah Produk
+        </a>
+    </div>
+
+    @if (TempData["Success"] is string message)
+    {
+        <div class="alert alert-success
+                    alert-dismissible fade show"
+             role="alert">
+
+            @message
+
+            <button type="button"
+                    class="btn-close"
+                    data-bs-dismiss="alert">
+            </button>
+        </div>
+    }
+
+    <div class="card shadow-sm border-0">
+        <div class="card-body">
+
+            <div class="table-responsive">
+                <table class="table table-hover
+                              align-middle">
+
+                    <thead class="table-light">
+                        <tr>
+                            <th>No</th>
+                            <th>Nama Produk</th>
+                            <th>Kategori</th>
+                            <th class="text-end">
+                                Harga
+                            </th>
+                            <th class="text-center">
+                                Stok
+                            </th>
+                            <th class="text-center">
+                                Aksi
+                            </th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                    @if (Model.Count == 0)
+                    {
+                        <tr>
+                            <td colspan="6"
+                                class="text-center py-4">
+                                Belum ada produk.
+                            </td>
+                        </tr>
+                    }
+                    else
+                    {
+                        int no = 1;
+
+                        @foreach (var product in Model)
+                        {
+                            <tr>
+                                <td>@(no++)</td>
+                                <td>@product.Name</td>
+
+                                <td>
+                                    <span class="badge bg-secondary">
+                                        @product.Category
+                                    </span>
+                                </td>
+
+                                <td class="text-end">
+                                    Rp @product.Price.ToString(
+                                        "N0",
+                                        new System.Globalization
+                                            .CultureInfo("id-ID")
+                                    )
+                                </td>
+
+                                <td class="text-center">
+                                    @product.Stock
+                                </td>
+
+                                <td class="text-center">
+                                    <a asp-action="Edit"
+                                       asp-route-id="@product.Id"
+                                       class="btn btn-warning btn-sm">
+                                        Edit
+                                    </a>
+
+                                    <a asp-action="Delete"
+                                       asp-route-id="@product.Id"
+                                       class="btn btn-danger btn-sm">
+                                        Hapus
+                                    </a>
+                                </td>
+                            </tr>
+                        }
+                    }
+
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="text-muted">
+                Total: @Model.Count produk
+            </div>
+
+        </div>
+    </div>
+</div>

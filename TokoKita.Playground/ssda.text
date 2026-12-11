@@ -1,0 +1,55 @@
+using TokoKita.Playground.Models;
+
+Console.WriteLine("=============================");
+Console.WriteLine("     TOKOKITA PLAYGROUND");
+Console.WriteLine("=============================");
+
+// Membuat kategori
+var electronics = new Category(1, "Elektronik");
+var promo = new Category(2, "Promo");
+
+// Membuat produk
+var laptop = new Product(
+    1,
+    "Laptop",
+    7500000m,
+    electronics,
+    10,
+    15
+);
+
+
+var mouse = new Product(
+    2,
+    "Mouse Wireless",
+    150000m,
+    promo,
+    50,
+    35
+);
+
+// Membuat order
+var order = new Order
+{
+    Id = 1
+};
+
+// Menambahkan produk ke order
+order.AddProduct(laptop);
+order.AddProduct(mouse);
+
+// Menampilkan informasi order
+Console.WriteLine($"Order ID: {order.Id}");
+Console.WriteLine();
+
+foreach (var product in order.Products)
+{
+    Console.WriteLine($"Produk   : {product.Name}");
+    Console.WriteLine($"Kategori : {product.Category.Name}");
+    Console.WriteLine($"Harga    : Rp {product.Price:N0}");
+    Console.WriteLine("-----------------------------");
+}
+
+Console.WriteLine(
+    $"Total Order: Rp {order.CalculateTotal():N0}"
+);

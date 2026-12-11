@@ -1,0 +1,208 @@
+
+/* ======================================
+   PAGE HEADER
+====================================== */
+
+.page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.page-subtitle {
+    color: #6c63c7;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    margin-bottom: 6px;
+}
+
+/* ======================================
+   SUMMARY CARDS
+====================================== */
+
+.summary-card {
+    background: #ffffff;
+    border: 1px solid #e9ecef;
+    border-radius: 12px;
+    padding: 22px;
+    height: 100%;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.025);
+}
+
+.summary-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #6c757d;
+    margin-bottom: 8px;
+}
+
+.summary-value {
+    font-size: clamp(18px, 2vw, 27px);
+    font-weight: 700;
+    color: #253047;
+    margin-bottom: 4px;
+    overflow-wrap: anywhere;
+}
+
+/* ======================================
+   PRODUCT CARD
+====================================== */
+
+.product-card {
+    background: #ffffff;
+    border: 1px solid #e9ecef;
+    border-radius: 12px;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.035);
+}
+
+.product-card-header {
+    padding: 22px;
+    border-bottom: 1px solid #eef0f2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.product-card-body {
+    position: relative;
+    padding: 22px;
+    min-height: 200px;
+}
+
+/* ======================================
+   DATATABLE
+====================================== */
+
+#productTable thead th {
+    background: #f7f8fb;
+    color: #556070;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 14px;
+    white-space: nowrap;
+}
+
+#productTable tbody td {
+    padding: 14px;
+    font-size: 14px;
+}
+
+#productTable tbody tr:hover {
+    background: #faf9ff;
+}
+
+.dt-search input {
+    border-radius: 8px;
+}
+
+.dt-length select {
+    border-radius: 8px;
+}
+
+.dt-info {
+    font-size: 13px;
+    color: #6c757d;
+}
+
+/* ======================================
+   LOADING OVERLAY
+====================================== */
+
+.table-loader,
+.form-loader {
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(2px);
+    border-radius: 12px;
+}
+
+.form-loader {
+    z-index: 20;
+}
+
+/* ======================================
+   MODAL AND FORM
+====================================== */
+
+.modal-content {
+    border-radius: 14px;
+}
+
+.modal-header,
+.modal-footer {
+    padding: 18px 24px;
+}
+
+.modal-body {
+    padding: 24px;
+}
+
+.form-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #344054;
+}
+
+.form-control,
+.form-select {
+    min-height: 42px;
+    border-radius: 8px;
+}
+
+.btn {
+    border-radius: 8px;
+}
+
+.invalid-feedback {
+    font-size: 12px;
+}
+
+/* SweetAlert must appear above Bootstrap Modal */
+
+.swal2-container {
+    z-index: 2000;
+}
+
+/* ======================================
+   RESPONSIVE
+====================================== */
+
+@media (max-width: 768px) {
+
+    .page-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .page-header #btnCreate {
+        width: 100%;
+    }
+
+    .product-card-header {
+        padding: 16px;
+    }
+
+    .product-card-body {
+        padding: 12px;
+    }
+
+    .summary-card {
+        padding: 16px;
+    }
+
+    #productTable tbody td {
+        white-space: nowrap;
+    }
+
+}

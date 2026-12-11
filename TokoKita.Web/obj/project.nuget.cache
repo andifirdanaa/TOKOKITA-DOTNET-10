@@ -1,0 +1,12 @@
+{
+  "version": 2,
+  "dgSpecHash": "yitGPCq9X2Y=",
+  "success": true,
+  "projectFilePath": "C:\\workshop-dotnet\\TokoKita\\TokoKita.Web\\TokoKita.Web.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\Andi Firdana\\.nuget\\packages\\microsoft.aspnetcore.openapi\\10.0.16\\microsoft.aspnetcore.openapi.10.0.16.nupkg.sha512",
+    "C:\\Users\\Andi Firdana\\.nuget\\packages\\microsoft.openapi\\2.13.0\\microsoft.openapi.2.13.0.nupkg.sha512",
+    "C:\\Users\\Andi Firdana\\.nuget\\packages\\scalar.aspnetcore\\3.4.4\\scalar.aspnetcore.3.4.4.nupkg.sha512"
+  ],
+  "logs": []
+}

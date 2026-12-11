@@ -1,0 +1,86 @@
+@model TokoKita.Core.Models.Product
+
+@{
+    ViewData["Title"] = "Hapus Produk";
+}
+
+<div class="container py-4">
+
+    <div class="row justify-content-center">
+
+        <div class="col-md-8 col-lg-6">
+
+            <div class="card border-0 shadow-sm">
+
+                <div class="card-header bg-danger text-white">
+                    <h4 class="mb-0">
+                        Konfirmasi Hapus Produk
+                    </h4>
+                </div>
+
+                <div class="card-body">
+
+                    <div class="alert alert-warning">
+
+                        Apakah Anda yakin ingin
+                        menghapus produk ini?
+
+                    </div>
+
+                    <dl class="row">
+
+                        <dt class="col-sm-4">
+                            Nama Produk
+                        </dt>
+
+                        <dd class="col-sm-8">
+                            @Model.Name
+                        </dd>
+
+                        <dt class="col-sm-4">
+                            Kategori
+                        </dt>
+
+                        <dd class="col-sm-8">
+                            @Model.Category
+                        </dd>
+
+                        <dt class="col-sm-4">
+                            Harga
+                        </dt>
+
+                        <dd class="col-sm-8">
+                            Rp @Model.Price.ToString("N0")
+                        </dd>
+
+                        <dt class="col-sm-4">
+                            Stok
+                        </dt>
+
+                        <dd class="col-sm-8">
+                            @Model.Stock
+                        </dd>
+
+                    </dl>
+
+                    <form asp-action="Delete"
+                          asp-route-id="@Model.Id"
+                          method="post">
+
+                        <button type="submit"
+                                class="btn btn-danger">
+                            Ya, Hapus Produk
+                        </button>
+
+                        <a asp-action="Index"
+                           class="btn btn-outline-secondary">
+                            Batal
+                        </a>
+
+                    </form>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

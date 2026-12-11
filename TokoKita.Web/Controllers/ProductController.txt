@@ -1,0 +1,143 @@
+
+using Microsoft.AspNetCore.Mvc;
+using TokoKita.Core.DTOs;
+using TokoKita.Core.Models;
+using TokoKita.Core.Services;
+
+namespace TokoKita.Web.Controllers;
+
+public class ProductsController : Controller
+{
+    private readonly IProductService _service;
+
+    public ProductsController(IProductService service)
+    {
+        _service = service;
+    }
+
+    [HttpGet]
+    public IActionResult Index()
+    {
+        var products = _service.GetAll()
+            .Select(ToModel)
+            .ToList();
+
+        return View(products);
+    }
+
+    [HttpGet]
+    public IActionResult Create()
+    {
+        return View(new Product());
+    }
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public IActionResult Create(
+        [Bind("Name,Category,Price,Stock")] Product product)
+    {
+        if (!ValidateProduct(product))
+        {
+            return View(product);
+        }
+
+        _service.Create(ToRequest(product));
+
+        TempData["Success"] =
+            "Produk berhasil ditambahkan.";
+
+        return RedirectToAction(nameof(Index));
+    }
+
+    [HttpGet]
+    public IActionResult Edit(int id)
+    {
+        var product = _service.GetById(id);
+
+        return product is null
+            ? NotFound()
+            : View(ToModel(product));
+    }
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public IActionResult Edit(
+        int id,
+        [Bind("Name,Category,Price,Stock")] Product product)
+    {
+        product.Id = id;
+
+        if (!ValidateProduct(product))
+        {
+            return View(product);
+        }
+
+        if (!_service.Update(id, ToRequest(product)))
+        {
+            return NotFound();
+        }
+
+        TempData["Success"] =
+            "Produk berhasil diperbarui.";
+
+        return RedirectToAction(nameof(Index));
+    }
+
+    [HttpGet]
+    public IActionResult Delete(int id)
+    {
+        var product = _service.GetById(id);
+
+        return product is null
+            ? NotFound()
+            : View(ToModel(product));
+    }
+
+    [HttpPost, ActionName("Delete")]
+    [ValidateAntiForgeryToken]
+    public IActionResult DeleteConfirmed(int id)
+    {
+        if (!_service.Delete(id))
+        {
+            return NotFound();
+        }
+
+        TempData["Success"] =
+            "Produk berhasil dihapus.";
+
+        return RedirectToAction(nameof(Index));
+    }
+
+    private bool ValidateProduct(Product product)
+    {
+        if (!ModelState.IsValid)
+        {
+            return false;
+        }
+
+        return TryValidateModel(ToRequest(product));
+    }
+
+    private static ProductRequest ToRequest(Product product)
+    {
+        return new ProductRequest
+        {
+            Name = product.Name,
+            Category = product.Category,
+            Price = product.Price,
+            Stock = product.Stock
+        };
+    }
+
+    private static Product ToModel(ProductResponse product)
+    {
+        return new Product
+        {
+            Id = product.Id,
+            Name = product.Name,
+            Category = product.Category,
+            Price = product.Price,
+            Stock = product.Stock
+        };
+    }
+}

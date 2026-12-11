@@ -1,0 +1,406 @@
+
+@{
+    ViewData["Title"] = "Katalog Produk";
+}
+
+@section Styles {
+    <link rel="stylesheet"
+          href="https://cdn.datatables.net/2.3.5/css/dataTables.bootstrap5.min.css" />
+
+    <link rel="stylesheet"
+          href="~/css/products.css"
+          asp-append-version="true" />
+}
+
+<div class="container-fluid py-4" id="productPage"
+     data-api-url="@Url.Content("~/api/products")">
+
+    <!-- PAGE HEADER -->
+    <div class="page-header mb-4">
+
+        <div>
+            <div class="page-subtitle">
+                INVENTORY MANAGEMENT
+            </div>
+
+            <h2 class="fw-bold mb-1">
+                Katalog Produk
+            </h2>
+
+            <p class="text-muted mb-0">
+                Kelola produk dan persediaan TokoKita.
+            </p>
+        </div>
+
+        <button type="button"
+                id="btnCreate"
+                class="btn btn-primary px-4">
+
+            + Tambah Produk
+
+        </button>
+
+    </div>
+
+    <!-- SUMMARY CARDS -->
+    <div class="row g-3 mb-4">
+
+        <div class="col-md-4">
+            <div class="summary-card">
+                <div class="summary-label">
+                    Total Produk
+                </div>
+
+                <div class="summary-value"
+                     id="totalProducts">
+                    0
+                </div>
+
+                <div class="text-muted small">
+                    Produk terdaftar
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="summary-card">
+                <div class="summary-label">
+                    Total Stok
+                </div>
+
+                <div class="summary-value"
+                     id="totalStock">
+                    0
+                </div>
+
+                <div class="text-muted small">
+                    Unit tersedia
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="summary-card">
+                <div class="summary-label">
+                    Nilai Persediaan
+                </div>
+
+                <div class="summary-value"
+                     id="totalInventoryValue">
+                    Rp 0
+                </div>
+
+                <div class="text-muted small">
+                    Total harga × stok
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- PRODUCT TABLE -->
+    <div class="product-card">
+
+        <div class="product-card-header">
+
+            <div>
+                <h5 class="fw-bold mb-1">
+                    Daftar Produk
+                </h5>
+
+                <small class="text-muted">
+                    Data bersumber dari REST API
+                </small>
+            </div>
+
+            <button type="button"
+                    id="btnRefresh"
+                    class="btn btn-outline-secondary btn-sm">
+
+                Refresh Data
+
+            </button>
+
+        </div>
+
+        <div class="product-card-body"
+             id="tableContainer">
+
+            <!-- TABLE LOADER -->
+            <div id="tableLoader"
+                 class="table-loader d-none">
+
+                <div class="spinner-border text-primary"
+                     role="status">
+                </div>
+
+                <span class="mt-2 text-muted">
+                    Memuat data produk...
+                </span>
+
+            </div>
+
+            <div id="tableError"
+                 class="alert alert-danger d-none"
+                 role="alert">
+            </div>
+
+            <div class="table-responsive">
+
+                <table id="productTable"
+                       class="table table-hover align-middle w-100">
+
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Nama Produk</th>
+                            <th>Kategori</th>
+                            <th>Harga</th>
+                            <th>Stok</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+
+                    <tbody></tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- MODAL CREATE / EDIT -->
+<div class="modal fade"
+     id="productModal"
+     tabindex="-1"
+     aria-labelledby="productModalTitle"
+     aria-hidden="true"
+     data-bs-backdrop="static"
+     data-bs-keyboard="false">
+
+    <div class="modal-dialog modal-dialog-centered">
+
+        <div class="modal-content border-0 shadow">
+
+            <form id="productForm" novalidate>
+
+                <div class="modal-header">
+
+                    <h5 class="modal-title fw-bold"
+                        id="productModalTitle">
+
+                        Tambah Produk
+
+                    </h5>
+
+                    <button type="button"
+                            class="btn-close"
+                            data-bs-dismiss="modal"
+                            aria-label="Tutup">
+                    </button>
+
+                </div>
+
+                <div class="modal-body position-relative">
+
+                    <!-- FORM LOADER -->
+                    <div id="formLoader"
+                         class="form-loader d-none">
+
+                        <div class="spinner-border text-primary"
+                             role="status">
+                        </div>
+
+                        <span class="mt-2 text-muted">
+                            Memproses data...
+                        </span>
+
+                    </div>
+
+                    <div id="formError"
+                         class="alert alert-danger d-none"
+                         role="alert">
+                    </div>
+
+                    <input type="hidden" id="productId" />
+
+                    <!-- NAMA -->
+                    <div class="mb-3">
+
+                        <label for="Name"
+                               class="form-label">
+
+                            Nama Produk
+                            <span class="text-danger">*</span>
+
+                        </label>
+
+                        <input type="text"
+                               id="Name"
+                               name="Name"
+                               maxlength="100"
+                               class="form-control"
+                               placeholder="Masukkan nama produk"
+                               required />
+
+                        <div class="invalid-feedback"
+                             id="error-Name">
+                        </div>
+
+                    </div>
+
+                    <!-- KATEGORI -->
+                    <div class="mb-3">
+
+                        <label for="Category"
+                               class="form-label">
+
+                            Kategori
+                            <span class="text-danger">*</span>
+
+                        </label>
+
+                        <select id="Category"
+                                name="Category"
+                                class="form-select"
+                                required>
+
+                            <option value="">
+                                Pilih Kategori
+                            </option>
+
+                            <option value="Elektronik">
+                                Elektronik
+                            </option>
+
+                            <option value="Fashion">
+                                Fashion
+                            </option>
+
+                            <option value="Makanan">
+                                Makanan
+                            </option>
+
+                            <option value="Promo">
+                                Promo
+                            </option>
+
+                        </select>
+
+                        <div class="invalid-feedback"
+                             id="error-Category">
+                        </div>
+
+                    </div>
+
+                    <!-- HARGA -->
+                    <div class="mb-3">
+
+                        <label for="Price"
+                               class="form-label">
+
+                            Harga
+                            <span class="text-danger">*</span>
+
+                        </label>
+
+                        <div class="input-group">
+
+                            <span class="input-group-text">
+                                Rp
+                            </span>
+
+                            <input type="number"
+                                   id="Price"
+                                   name="Price"
+                                   min="1"
+                                   max="1000000000"
+                                   step="0.01"
+                                   class="form-control"
+                                   placeholder="0"
+                                   required />
+
+                            <div class="invalid-feedback"
+                                 id="error-Price">
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <!-- STOK -->
+                    <div class="mb-3">
+
+                        <label for="Stock"
+                               class="form-label">
+
+                            Stok
+                            <span class="text-danger">*</span>
+
+                        </label>
+
+                        <input type="number"
+                               id="Stock"
+                               name="Stock"
+                               min="0"
+                               max="1000000"
+                               step="1"
+                               class="form-control"
+                               required />
+
+                        <div class="invalid-feedback"
+                             id="error-Stock">
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="modal-footer">
+
+                    <button type="button"
+                            class="btn btn-light"
+                            data-bs-dismiss="modal">
+
+                        Batal
+
+                    </button>
+
+                    <button type="submit"
+                            id="btnSave"
+                            class="btn btn-primary px-4">
+
+                        Simpan Produk
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+@section Scripts {
+
+    <script src="https://cdn.datatables.net/2.3.5/js/dataTables.min.js">
+    </script>
+
+    <script src="https://cdn.datatables.net/2.3.5/js/dataTables.bootstrap5.min.js">
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11">
+    </script>
+
+    <script src="~/js/products.js"
+            asp-append-version="true">
+    </script>
+
+}

@@ -1,0 +1,112 @@
+
+@baseUrl = http://localhost:5182
+
+### =====================================
+### 1. GET ALL PRODUCTS
+### =====================================
+
+GET {{baseUrl}}/api/products
+Accept: application/json
+
+
+### =====================================
+### 2. GET PRODUCT BY ID
+### =====================================
+
+GET {{baseUrl}}/api/products/1
+Accept: application/json
+
+
+### =====================================
+### 3. CREATE PRODUCT
+### =====================================
+
+# @name createProduct
+POST {{baseUrl}}/api/products
+Content-Type: application/json
+
+{
+    "name": "Monitor Samsung",
+    "category": "Elektronik",
+    "price": 2500000,
+    "stock": 20
+}
+
+
+### =====================================
+### 4. GET NEW PRODUCT
+### =====================================
+
+@productId = {{createProduct.response.body.$.id}}
+
+GET {{baseUrl}}/api/products/{{productId}}
+Accept: application/json
+
+
+### =====================================
+### 5. CREATE INVALID PRODUCT
+### =====================================
+
+POST {{baseUrl}}/api/products
+Content-Type: application/json
+
+{
+    "name": "",
+    "category": "Elektronik",
+    "price": -10000,
+    "stock": -5
+}
+
+
+### =====================================
+### 6. UPDATE PRODUCT
+### =====================================
+
+PUT {{baseUrl}}/api/products/{{productId}}
+Content-Type: application/json
+
+{
+    "name": "Monitor Samsung 27 Inch",
+    "category": "Elektronik",
+    "price": 2800000,
+    "stock": 15
+}
+
+
+### =====================================
+### 7. VERIFY UPDATED PRODUCT
+### =====================================
+
+GET {{baseUrl}}/api/products/{{productId}}
+Accept: application/json
+
+
+### =====================================
+### 8. DELETE PRODUCT
+### =====================================
+
+DELETE {{baseUrl}}/api/products/{{productId}}
+
+
+### =====================================
+### 9. VERIFY DELETED PRODUCT
+### =====================================
+
+GET {{baseUrl}}/api/products/{{productId}}
+Accept: application/json
+
+
+### =====================================
+### 10. GET NOT FOUND
+### =====================================
+
+GET {{baseUrl}}/api/products/99999
+Accept: application/json
+
+
+### =====================================
+### 11. OPENAPI DOCUMENT
+### =====================================
+
+GET {{baseUrl}}/openapi/v1.json
+Accept: application/json

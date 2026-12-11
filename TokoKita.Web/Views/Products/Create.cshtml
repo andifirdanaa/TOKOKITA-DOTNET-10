@@ -1,0 +1,53 @@
+@model TokoKita.Core.Models.Product
+
+@{
+    ViewData["Title"] = "Tambah Produk";
+}
+
+<div class="container py-4">
+
+    <div class="row justify-content-center">
+
+        <div class="col-md-8 col-lg-6">
+
+            <div class="card border-0 shadow-sm">
+
+                <div class="card-header bg-white py-3">
+                    <h4 class="mb-0">
+                        Tambah Produk
+                    </h4>
+                </div>
+
+                <div class="card-body">
+
+                    <form asp-action="Create"
+                          method="post">
+
+                        <partial name="_ProductForm"
+                                 model="Model" />
+
+                        <div class="d-flex gap-2 mt-4">
+
+                            <button type="submit"
+                                    class="btn btn-primary">
+                                Simpan Produk
+                            </button>
+
+                            <a asp-action="Index"
+                               class="btn btn-outline-secondary">
+                                Kembali
+                            </a>
+
+                        </div>
+
+                    </form>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
